@@ -1,0 +1,6 @@
+{
+  "name": "Miracle Hotel Addis Ababa",
+  "description": "Official website for Miracle Hotel Addis Ababa with accommodation details, amenities, gallery, booking, and location information.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

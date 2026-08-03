@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      (function() {
+        try {
+          var origFetch = window.fetch;
+          var currentFetch = origFetch;
+          var target = window;
+          var proto = window;
+          while (proto) {
+            if (Object.prototype.hasOwnProperty.call(proto, 'fetch')) {
+              target = proto;
+              break;
+            }
+            proto = Object.getPrototypeOf(proto);
+          }
+          Object.defineProperty(target, 'fetch', {
+            get: function() { return currentFetch; },
+            set: function(v) { currentFetch = v; },
+            configurable: true,
+            enumerable: true
+          });
+          if (target !== window) {
+            try {
+              Object.defineProperty(window, 'fetch', {
+                get: function() { return currentFetch; },
+                set: function(v) { currentFetch = v; },
+                configurable: true,
+                enumerable: true
+              });
+            } catch (e2) {}
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miracle Hotel Addis Ababa | Comfortable Stay in Addis Ababa</title>
+    <meta name="description" content="Discover Miracle Hotel Addis Ababa on Gabon Street, offering comfortable accommodation, complimentary Wi-Fi, dining, parking, airport shuttle availability, and warm Ethiopian hospitality.">
+
+    <!-- Open Graph / Facebook / WhatsApp / Telegram / LinkedIn / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Miracle Hotel Addis Ababa | Comfortable Stay in Addis Ababa" />
+    <meta property="og:description" content="Discover Miracle Hotel Addis Ababa on Gabon Street, offering comfortable accommodation, complimentary Wi-Fi, dining, parking, airport shuttle availability, and warm Ethiopian hospitality." />
+    <meta property="og:image" content="https://res.cloudinary.com/z2zsqkap/image/upload/v1785781314/banner_MIRACLE_HOTEL_wbh4od.png" />
+    <meta property="og:image:secure_url" content="https://res.cloudinary.com/z2zsqkap/image/upload/v1785781314/banner_MIRACLE_HOTEL_wbh4od.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Miracle Hotel Addis Ababa Social Preview Banner" />
+    <meta property="og:site_name" content="Miracle Hotel Addis Ababa" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Miracle Hotel Addis Ababa | Comfortable Stay in Addis Ababa" />
+    <meta name="twitter:description" content="Discover Miracle Hotel Addis Ababa on Gabon Street, offering comfortable accommodation, complimentary Wi-Fi, dining, parking, airport shuttle availability, and warm Ethiopian hospitality." />
+    <meta name="twitter:image" content="https://res.cloudinary.com/z2zsqkap/image/upload/v1785781314/banner_MIRACLE_HOTEL_wbh4od.png" />
+    <meta name="twitter:image:alt" content="Miracle Hotel Addis Ababa Social Preview Banner" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+    <link rel="preload" as="image" href="https://res.cloudinary.com/z2zsqkap/image/upload/v1785784611/ChatGPT_Image_Aug_3_2026_10_09_05_PM_2_t7lxzn.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
